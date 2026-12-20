@@ -204,8 +204,9 @@ function render(){
  }else if(cur==="offices"||cur==="mouzas"){
   var k=cur,isO=k==="offices",L=D[k],ad=isAdm();
   v.innerHTML='<h2 class="t">'+(isO?"ইউনিয়ন ভূমি অফিস তালিকা":"মৌজা তালিকা")+'</h2><p class="sub">'+(isO?"নিবন্ধিত সকল ইউনিয়ন ভূমি অফিসের তালিকা":"সিস্টেমে নিবন্ধিত সকল মৌজা")+'</p><div class="card">'+(canEntry()?'<div class="bar"><button class="btn" id="na">+ '+(isO?"নতুন অফিস যোগ করুন":"নতুন মৌজা যোগ করুন")+'</button></div>':'')+
-  (L.length?'<div class="tw"><table><tr><th>#</th><th>নাম</th>'+(ad?'<th></th>':'')+'</tr>'+L.map(function(x,i){return '<tr><td>'+bn(i+1)+'</td><td>'+esc(x.name)+'</td>'+(ad?'<td style="text-align:right"><button class="btn o s" data-d="'+x.id+'">মুছুন</button></td>':'')+'</tr>'}).join("")+'</table></div>':'<div class="empty">কোনো তথ্য পাওয়া যায়নি</div>')+'</div>';
+  (L.length?'<div class="tw"><table><tr><th>#</th><th>নাম</th>'+(isO?'':'<th>ইউনিয়ন ভূমি অফিস</th>')+'<th></th></tr>'+L.map(function(x,i){return '<tr><td>'+bn(i+1)+'</td><td>'+esc(x.name)+'</td>'+(isO?'':'<td>'+esc(nameOf(D.offices,x.office))+'</td>')+'<td style="text-align:right;white-space:nowrap">'+(canEntry()?'<button class="btn o s" data-ed="'+x.id+'">সম্পাদনা</button> ':'')+(ad?'<button class="btn o s" data-d="'+x.id+'">মুছুন</button>':'')+'</td></tr>'}).join("")+'</table></div>':'<div class="empty">কোনো তথ্য পাওয়া যায়নি</div>')+'</div>';
   if(canEntry())$("na").onclick=function(){simpleForm(k)};
+  v.querySelectorAll("[data-ed]").forEach(function(b){b.onclick=function(){simpleForm(k,b.dataset.ed)}});
   v.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){if(confirm("মুছে ফেলতে চান?"))db.collection(k).doc(b.dataset.d).delete().catch(fail)}});
  }else if(cur==="types"){
   v.innerHTML='<h2 class="t">ভূমির ধরন শ্রেণিবিভাগ</h2><p class="sub">&nbsp;</p><div class="grid">'+TYPES.map(function(t,i){return '<div class="stat"><b style="font-size:19px">'+esc(t)+'</b><span style="color:var(--mu);font-size:14px">'+TDESC[i]+'</span></div>'}).join("")+'</div>';
@@ -246,9 +247,11 @@ function verifyForm(id){
  }
  $("vx").onclick=function(){setS("rejected")};$("vy").onclick=function(){setS("verified")};
 }
+function mzOpts(o,sel){return opts(D.mouzas.filter(function(m){return o&&m.office===o}),sel,o?"নির্বাচন করুন":"আগে অফিস নির্বাচন করুন")}
 function recForm(id){
  var r=id?D.records.find(function(x){return x.id===id}):{serial:bn(D.records.length+1),sabek:"",hal:"",khotian:"",mouza:"",office:"",type:TYPES[2]};
- openM('<h3>'+(id?"ভূমি রেকর্ড সম্পাদনা":"ভূমি রেকর্ড সংযোজন")+'</h3>'+(id&&stOf(r)==="rejected"&&r.note?'<p class="err">প্রত্যাখ্যানের কারণ: '+esc(r.note)+'</p>':'')+'<label>ক্রমিক নং</label><input id="f1" value="'+esc(r.serial)+'"><label>সাবেক দাগ</label><input id="f2" value="'+esc(r.sabek)+'"><label>হাল দাগ</label><input id="f3" value="'+esc(r.hal)+'"><label>হাল খতিয়ান</label><input id="f4" value="'+esc(r.khotian)+'"><label>মৌজা</label><select id="f5">'+opts(D.mouzas,r.mouza,"নির্বাচন করুন")+'</select><label>ইউনিয়ন ভূমি অফিস</label><select id="f6">'+opts(D.offices,r.office,"নির্বাচন করুন")+'</select><label>জমির ধরন</label><select id="f7">'+TYPES.map(function(t){return '<option'+(t===r.type?" selected":"")+'>'+esc(t)+'</option>'}).join("")+'</select><div class="err" id="ferr"></div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn" id="fs2">সংরক্ষণ করুন</button></div>');
+ openM('<h3>'+(id?"ভূমি রেকর্ড সম্পাদনা":"ভূমি রেকর্ড সংযোজন")+'</h3>'+(id&&stOf(r)==="rejected"&&r.note?'<p class="err">প্রত্যাখ্যানের কারণ: '+esc(r.note)+'</p>':'')+'<label>ক্রমিক নং</label><input id="f1" value="'+esc(r.serial)+'"><label>সাবেক দাগ</label><input id="f2" value="'+esc(r.sabek)+'"><label>হাল দাগ</label><input id="f3" value="'+esc(r.hal)+'"><label>হাল খতিয়ান</label><input id="f4" value="'+esc(r.khotian)+'"><label>ইউনিয়ন ভূমি অফিস</label><select id="f6">'+opts(D.offices,r.office,"নির্বাচন করুন")+'</select><label>মৌজা</label><select id="f5">'+mzOpts(r.office,r.mouza)+'</select><label>জমির ধরন</label><select id="f7">'+TYPES.map(function(t){return '<option'+(t===r.type?" selected":"")+'>'+esc(t)+'</option>'}).join("")+'</select><div class="err" id="ferr"></div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn" id="fs2">সংরক্ষণ করুন</button></div>');
+ $("f6").onchange=function(){$("f5").innerHTML=mzOpts(this.value,"")};
  $("fs2").onclick=function(){
   var f={serial:$("f1").value.trim(),sabek:$("f2").value.trim(),hal:$("f3").value.trim(),khotian:$("f4").value.trim(),mouza:$("f5").value,office:$("f6").value,type:$("f7").value};
   if(!f.hal||!f.khotian){$("ferr").textContent="হাল দাগ ও হাল খতিয়ান আবশ্যক।";return}
@@ -262,10 +265,20 @@ function confirmDel(id){
  openM('<h3>মুছে ফেলার নিশ্চিতকরণ</h3><p>আপনি কি সত্যিই এই ভূমি রেকর্ডটি মুছে ফেলতে চান?</p><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn d" id="dy">মুছে ফেলুন</button></div>');
  $("dy").onclick=function(){db.collection("records").doc(id).delete().then(closeM).catch(function(e){closeM();fail(e)})};
 }
-function simpleForm(k){
- var isO=k==="offices";
- openM('<h3>+ '+(isO?"নতুন ভূমি অফিস সংযোজন":"নতুন মৌজা সংযোজন")+'</h3><label>'+(isO?"অফিসের নাম":"মৌজার নাম")+'</label><input id="sn"><div class="err" id="serr"></div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn" id="ss">সংরক্ষণ করুন</button></div>');
- $("ss").onclick=function(){var n=$("sn").value.trim();if(!n){$("serr").textContent="নাম লিখুন।";return}$("ss").disabled=true;db.collection(k).doc(uid()).set({name:n,ts:Date.now()}).then(closeM).catch(function(e){closeM();fail(e)})};
+function simpleForm(k,id){
+ var isO=k==="offices",x=id?D[k].find(function(i){return i.id===id}):{name:"",office:""};
+ if(!x)return;
+ if(!isO&&!D.offices.length){msg("আগে ইউনিয়ন ভূমি অফিস যোগ করুন, তারপর মৌজা যোগ করুন।");return}
+ openM('<h3>'+(id?"সম্পাদনা":"+ "+(isO?"নতুন ভূমি অফিস সংযোজন":"নতুন মৌজা সংযোজন"))+'</h3>'+(isO?'':'<label>ইউনিয়ন ভূমি অফিস</label><select id="so">'+opts(D.offices,x.office,"নির্বাচন করুন")+'</select>')+'<label>'+(isO?"অফিসের নাম":"মৌজার নাম")+'</label><input id="sn" value="'+esc(x.name)+'"><div class="err" id="serr"></div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn" id="ss">সংরক্ষণ করুন</button></div>');
+ $("ss").onclick=function(){
+  var n=$("sn").value.trim(),o=isO?"":$("so").value;
+  if(!isO&&!o){$("serr").textContent="ইউনিয়ন ভূমি অফিস নির্বাচন করুন।";return}
+  if(!n){$("serr").textContent="নাম লিখুন।";return}
+  $("ss").disabled=true;
+  var f={name:n};if(!isO)f.office=o;
+  var p=id?db.collection(k).doc(id).update(f):db.collection(k).doc(uid()).set(Object.assign(f,{ts:Date.now()}));
+  p.then(closeM).catch(function(e){closeM();fail(e)});
+ };
 }
 function userForm(){
  openM('<h3>+ নতুন ইউজার</h3><label>নাম</label><input id="un"><label>ইমেইল</label><input id="ue" type="email"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="up"><label>ভূমিকা</label><select id="ur">'+Object.keys(ROLES).map(function(r){return '<option value="'+r+'"'+(r==="data_entry"?" selected":"")+'>'+ROLES[r]+'</option>'}).join("")+'</select><div class="err" id="uerr"></div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn" id="us">তৈরি করুন</button></div>');
@@ -305,11 +318,11 @@ $("file").onchange=function(){
   var rows=parseCSV(fr.result).slice(1);
   if(!rows.length){msg("ফাইলে কোনো রেকর্ড পাওয়া যায়নি।");return}
   var ops=[],mm={},oo={},t0=Date.now();
-  D.mouzas.forEach(function(x){mm[x.name]=x.id});D.offices.forEach(function(x){oo[x.name]=x.id});
-  function ens(map,col,name){name=(name||"").trim();if(!name||name.charAt(0)==="(")return "";if(!map[name]){map[name]=uid();ops.push([col,map[name],{name:name,ts:t0}])}return map[name]}
+  D.mouzas.forEach(function(x){mm[(x.office||"")+"|"+x.name]=x.id});D.offices.forEach(function(x){oo[x.name]=x.id});
+  function ens(map,col,name,off){name=(name||"").trim();if(!name||name.charAt(0)==="(")return "";var key=col==="mouzas"?(off||"")+"|"+name:name;if(!map[key]){map[key]=uid();var d={name:name,ts:t0};if(col==="mouzas")d.office=off||"";ops.push([col,map[key],d])}return map[key]}
   rows.forEach(function(r,i){
-   var ty=(r[6]||"").trim();if(TYPES.indexOf(ty)<0)ty="খাস";
-   ops.push(["records",uid(),{serial:(r[0]||"").trim(),sabek:(r[1]||"").trim(),hal:(r[2]||"").trim(),khotian:(r[3]||"").trim(),mouza:ens(mm,"mouzas",r[4]),office:ens(oo,"offices",r[5]),type:ty,status:"pending",createdBy:ME.uid,createdByName:ME.name,ts:t0+i}]);
+   var ofc=ens(oo,"offices",r[5]),ty=(r[6]||"").trim();if(TYPES.indexOf(ty)<0)ty="খাস";
+   ops.push(["records",uid(),{serial:(r[0]||"").trim(),sabek:(r[1]||"").trim(),hal:(r[2]||"").trim(),khotian:(r[3]||"").trim(),mouza:ens(mm,"mouzas",r[4],ofc),office:ofc,type:ty,status:"pending",createdBy:ME.uid,createdByName:ME.name,ts:t0+i}]);
   });
   var p=Promise.resolve();
   for(var s=0;s<ops.length;s+=400){(function(ch){p=p.then(function(){var b=db.batch();ch.forEach(function(o){b.set(db.collection(o[0]).doc(o[1]),o[2])});return b.commit()})})(ops.slice(s,s+400))}
