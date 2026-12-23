@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দেবিদ্বার উপজেলা ভূমি অফিস - LIMS পোর্টাল</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--tx:#14231b;--mu:#5b6b62;--br:#d9e2dc;--pr:#0f7a4a;--pr2:#0b5c37;--dg:#c0392b;--sb:#0d2b1d;--sbt:#cfe3d7}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1511;--card:#17211b;--tx:#e6efe9;--mu:#92a69b;--br:#27362d;--pr:#2fb06f;--pr2:#238a56;--dg:#e5675a;--sb:#08130d;--sbt:#a9c4b6}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;font-size:15px}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--pr);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn:hover{background:var(--pr2)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.o{background:transparent;color:var(--tx);border:1px solid var(--br)}
+.btn.d{background:var(--dg)}
+.btn.s{padding:5px 10px;font-size:13px}
+input,select{width:100%;padding:9px 11px;border:1px solid var(--br);border-radius:8px;background:var(--card)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:28px;width:100%;max-width:380px}
+.box h1{margin:0 0 4px;color:var(--pr);font-size:23px}
+.err{color:var(--dg);font-size:13px;min-height:18px;margin:8px 0}
+#app{display:none;height:100%}
+#side{position:fixed;inset:0 auto 0 0;width:250px;background:var(--sb);color:var(--sbt);padding:18px 12px;overflow:auto;transition:transform .2s;z-index:20}
+#side h2{color:#fff;font-size:17px;margin:0 8px 16px;line-height:1.4}
+#side a{display:block;padding:9px 12px;border-radius:8px;cursor:pointer;color:var(--sbt)}
+#side a:hover,#side a.on{background:rgba(255,255,255,.1);color:#fff}
+#side small{display:block;margin:14px 12px 4px;font-size:11px;opacity:.6;word-break:break-all}
+#main{margin-left:250px;padding:18px}
+#top{display:none;align-items:center;gap:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:16px;margin-bottom:14px}
+h2.t{margin:0 0 2px;font-size:21px}
+.sub{color:var(--mu);margin:0 0 14px;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar>input,.bar>select{flex:1 1 150px;width:auto}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--br);font-size:14px}
+th{color:var(--mu);font-weight:600;font-size:13px}
+tr.r{cursor:pointer}tr.r:hover{background:var(--bg)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;background:var(--bg);border:1px solid var(--br)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:30px;color:var(--pr)}
+.empty{text-align:center;color:var(--mu);padding:30px 10px}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mod.on{display:flex}
+.mod .box{max-width:440px;max-height:90%;overflow:auto}
+.mod h3{margin:0 0 6px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--br)}
+.row span:first-child{color:var(--mu)}
+.ck{display:flex;align-items:center;gap:8px;color:var(--tx);font-size:14px;margin:6px 0}.ck input{width:auto}
+.tag.p{color:#b7791f;border-color:#b7791f}.tag.v{color:var(--pr);border-color:var(--pr)}.tag.x{color:var(--dg);border-color:var(--dg)}
+@media (max-width:800px){#side{transform:translateX(-100%)}#side.open{transform:none}#main{margin-left:0}#top{display:flex}}
+</style>
+</head>
+<body>
+<div id="login">
+ <div class="box">
+  <h1>দেবিদ্বার উপজেলা ভূমি অফিস</h1>
+  <p class="sub">LIMS পোর্টাল · ভূমি তথ্য ব্যবস্থাপনা সিস্টেমে নিরাপদ প্রবেশ</p>
+  <label>ইমেইল ঠিকানা</label><input id="em" type="email" autocomplete="username">
+  <label>পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password">
+  <div class="err" id="lerr"></div>
+  <button class="btn" style="width:100%" id="lbtn">লগইন করুন</button>
+  <p class="sub" style="margin:14px 0 0;text-align:center;font-size:12px">দেবিদ্বার উপজেলা ভূমি অফিস, কুমিল্লা · LIMS © কপিরাইট সংরক্ষিত</p>
+ </div>
+</div>
+
+<div id="app">
+ <nav id="side">
+  <h2>দেবিদ্বার উপজেলা<br>ভূমি অফিস</h2>
+  <a data-v="dash" class="on">ড্যাশবোর্ড</a>
+  <small>ভূমি ব্যবস্থাপনা</small><a data-v="rec">ভূমি রেকর্ড</a>
+  <small>ইউনিয়ন ভূমি অফিস</small><a data-v="offices">ভূমি অফিস তালিকা</a>
+  <small>মৌজা ব্যবস্থাপনা</small><a data-v="mouzas">মৌজা তালিকা</a>
+  <small>সেটিংস</small><a data-v="types">ভূমির ধরন তালিকা</a><a data-v="acc">এক্সেস কন্ট্রোল</a><a data-v="users" id="nu" style="display:none">ইউজার ব্যবস্থাপনা</a>
+  <small>সিস্টেম সেশন</small><a id="out">লগ আউট</a>
+  <small id="who"></small>
+ </nav>
+ <main id="main">
+  <div id="top"><button class="btn o" id="menu">☰</button><b>দেবিদ্বার উপজেলা ভূমি অফিস</b></div>
+  <div id="view"></div>
+ </main>
+</div>
+<div class="mod" id="mod"><div class="box" id="mbox"></div></div>
+<input type="file" id="file" accept=".csv,text/csv" style="display:none">
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ====== এখানে আপনার Firebase config বসান ====== */
+var firebaseConfig = {
+  apiKey: "AIzaSyBOr8IEq0jCwxnCTrzHf2dKblqXffTFXKE",
+  authDomain: "debidwar-lims.firebaseapp.com",
+  projectId: "debidwar-lims",
+  storageBucket: "debidwar-lims.firebasestorage.app",
+  messagingSenderId: "713512157556",
+  appId: "1:713512157556:web:fb3e40d221e5820784ac21"
+};
+/* ================================================ */
+
+var TYPES=["আপত্তি","মামলা চলমান","খাস","ভি পি 'ক'"];
+var TDESC=["স্বত্ব বা সীমানা সংক্রান্ত আপত্তিযুক্ত রেকর্ড।","আইনি ট্রাইব্যুনাল বা আদালতে প্রক্রিয়াধীন ভূমি।","সরকারি মালিকানাধীন খাস জমি।","অর্পিত সম্পত্তি 'ক' তফসিলভুক্ত জমি।"];
+var ROLES={admin:"অ্যাডমিন",data_entry:"ডাটা এন্ট্রি",verifier:"ডাটা যাচাইকারী",viewer:"দর্শক"};
+var ST={pending:"অপেক্ষমাণ",verified:"যাচাইকৃত",rejected:"প্রত্যাখ্যাত"},STC={pending:"p",verified:"v",rejected:"x"};
+var D={records:[],offices:[],mouzas:[],users:[]},cur="dash",F={o:"",t:"",q:"",s:""},profUnsub=null,dataUnsubs=[],sig="",auth,db,ME=null,sec=null;
+var OK=firebaseConfig.apiKey.indexOf("YOUR_")!==0;
+function $(id){return document.getElementById(id)}
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function nameOf(list,id){var x=list.find(function(i){return i.id===id});return x?x.name:"—"}
+function opts(list,sel,ph){return (ph?'<option value="">'+ph+'</option>':'')+list.map(function(i){return '<option value="'+i.id+'"'+(i.id===sel?" selected":"")+'>'+esc(i.name)+'</option>'}).join("")}
+function openM(h){$("mbox").innerHTML=h;$("mod").classList.add("on")}
+function closeM(){$("mod").classList.remove("on")}
+function msg(t){openM('<p>'+esc(t)+'</p><div class="acts"><button class="btn" onclick="closeM()">ঠিক আছে</button></div>')}
+function fail(e){console.error(e);msg(e&&e.code==="permission-denied"?"এই কাজের অনুমতি আপনার নেই।":"কাজটি সম্পন্ন হয়নি। ইন্টারনেট বা অনুমতি পরীক্ষা করে আবার চেষ্টা করুন।")}
+$("mod").onclick=function(e){if(e.target===$("mod"))closeM()};
+/* ---- ভূমিকা ---- */
+function R(){return ME?ME.role:""}
+function isAdm(){return R()==="admin"}
+function en(s){return String(s==null?"":s).replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d)})}
+function jlv(x){var t=en(x).trim();return /^\d+$/.test(t)?parseInt(t,10):null}
+function jlOf(id){var m=D.mouzas.find(function(x){return x.id===id});return m&&m.jl!=null?m.jl:""}
+function myOff(){return (isAdm()||R()!=="data_entry")?D.offices:D.offices.filter(function(o){return ME.offices.indexOf(o.id)>-1})}
+function canEntry(){return isAdm()||(R()==="data_entry"&&ME.offices.length>0)}
+function mine(oid){return isAdm()||(R()==="data_entry"&&ME.offices.indexOf(oid)>-1)}
+function scopeNote(){if(R()!=="data_entry")return "";return ME.offices.length?'<p class="sub">আপনার ইউনিয়ন: <b>'+myOff().map(function(o){return esc(o.name)}).join(", ")+'</b></p>':'<p class="err">আপনাকে এখনো কোনো ইউনিয়ন বরাদ্দ করা হয়নি। অ্যাডমিনের সাথে যোগাযোগ করুন।</p>'}
+function canVer(){return R()==="admin"||R()==="verifier"}
+function stOf(r){return r.status||"pending"}
+function canEdit(r){return isAdm()||(R()==="data_entry"&&r.createdBy===ME.uid&&stOf(r)!=="verified"&&mine(r.office))}
+function stTag(r){var s=stOf(r);return '<span class="tag '+(STC[s]||"")+'">'+(ST[s]||esc(s))+'</span>'}
+/* ---- Firebase ---- */
+function showApp(){$("login").style.display="none";$("app").style.display="block"}
+function showLogin(){$("app").style.display="none";$("login").style.display="flex"}
+function stopData(){dataUnsubs.forEach(function(f){f()});dataUnsubs=[]}
+function stopAll(){stopData();if(profUnsub){profUnsub();profUnsub=null}ME=null;cur="dash";sig="";D={records:[],offices:[],mouzas:[],users:[]}}
+function deny(t){$("lerr").textContent=t;auth.signOut()}
+function mp(d){var o=d.data();o.id=d.id;return o}
+function rf(){if(cur==="rec"&&$("tb")){table()}else{render()}}
+if(OK){
+ firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
+ auth.onAuthStateChanged(function(u){
+  stopAll();
+  if(!u){showLogin();return}
+  profUnsub=db.collection("users").doc(u.uid).onSnapshot(function(s){
+   if(!s.exists){deny("আপনার অ্যাকাউন্টে এখনো কোনো ভূমিকা নির্ধারণ করা হয়নি। অ্যাডমিনের সাথে যোগাযোগ করুন।");return}
+   var d=s.data();
+   if(!d.active||!ROLES[d.role]){deny("আপনার অ্যাকাউন্টটি নিষ্ক্রিয়। অ্যাডমিনের সাথে যোগাযোগ করুন।");return}
+   ME={uid:u.uid,email:u.email,name:d.name||u.email,role:d.role,offices:Array.isArray(d.offices)?d.offices:[]};
+   $("who").textContent=ME.name+" ("+ROLES[ME.role]+")";
+   $("nu").style.display=isAdm()?"block":"none";
+   var ns=ME.role+"|"+ME.offices.join(",");
+   if(ns!==sig){sig=ns;stopData();D.records=[];showApp();subscribe()}
+   render();
+  },function(){deny("প্রোফাইল লোড করা যায়নি।")});
+ });
+}
+function subscribe(){
+ var byTs=function(a,b){return (a.ts||0)-(b.ts||0)};
+ ["offices","mouzas"].forEach(function(k){dataUnsubs.push(db.collection(k).orderBy("ts").onSnapshot(function(s){D[k]=s.docs.map(mp);rf()},fail))});
+ if(R()==="data_entry"){
+  var parts={};
+  ME.offices.forEach(function(oid){dataUnsubs.push(db.collection("records").where("office","==",oid).onSnapshot(function(s){
+   parts[oid]=s.docs.map(mp);
+   D.records=Object.keys(parts).reduce(function(a,k){return a.concat(parts[k])},[]).sort(byTs);rf();
+  },fail))});
+ }else{
+  dataUnsubs.push(db.collection("records").orderBy("ts").onSnapshot(function(s){D.records=s.docs.map(mp);rf()},fail));
+ }
+ if(isAdm())dataUnsubs.push(db.collection("users").onSnapshot(function(s){
+  D.users=s.docs.map(mp).sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+  if(cur==="users")render();
+ },fail));
+}
+function doLogin(){
+ if(!OK){$("lerr").textContent="Firebase config এখনো বসানো হয়নি।";return}
+ var e=$("em").value.trim(),p=$("pw").value;
+ if(!e||!p){$("lerr").textContent="সঠিক ইমেইল ও পাসওয়ার্ড প্রদান করুন।";return}
+ $("lbtn").disabled=true;$("lerr").textContent="";
+ auth.signInWithEmailAndPassword(e,p).catch(function(er){
+  $("lerr").textContent=(er.code==="auth/too-many-requests")?"অনেকবার ভুল হয়েছে। কিছুক্ষণ পর চেষ্টা করুন।":(er.code==="auth/network-request-failed")?"ইন্টারনেট সংযোগ পরীক্ষা করুন।":"সঠিক ইমেইল ও পাসওয়ার্ড প্রদান করুন।";
+ }).then(function(){$("lbtn").disabled=false});
+}
+$("lbtn").onclick=doLogin;
+$("pw").onkeydown=function(e){if(e.key==="Enter")doLogin()};
+$("out").onclick=function(){$("pw").value="";if(auth)auth.signOut()};
+$("menu").onclick=function(){$("side").classList.toggle("open")};
+document.querySelectorAll("#side a[data-v]").forEach(function(a){a.onclick=function(){go(a.dataset.v)}});
+function go(v){cur=v;document.querySelectorAll("#side a[data-v]").forEach(function(a){a.classList.toggle("on",a.dataset.v===v)});$("side").classList.remove("open");render()}
+/* ---- পেজ ---- */
+function render(){
+ var v=$("view");
+ if(cur==="users"&&!isAdm())cur="dash";
+ if(cur==="dash"){
+  var c={pending:0,verified:0,rejected:0};D.records.forEach(function(r){var s=stOf(r);c[s]=(c[s]||0)+1});
+  var mine=D.records.filter(function(r){return r.createdBy===(ME&&ME.uid)&&stOf(r)==="rejected"}).length;
+  v.innerHTML='<h2 class="t">ড্যাশবোর্ড সামারি</h2><p class="sub">'+esc(ME.name)+' · <span class="tag">'+ROLES[ME.role]+'</span></p>'+scopeNote()+'<div class="grid"><div class="stat">মোট রেকর্ডসমূহ<b>'+bn(D.records.length)+'</b></div><div class="stat">ইউনিয়ন ভূমি অফিস<b>'+bn(D.offices.length)+'</b></div><div class="stat">নিবন্ধিত মৌজা<b>'+bn(D.mouzas.length)+'</b></div><div class="stat">অপেক্ষমাণ<b style="color:#b7791f">'+bn(c.pending)+'</b></div><div class="stat">যাচাইকৃত<b>'+bn(c.verified)+'</b></div><div class="stat">প্রত্যাখ্যাত<b style="color:var(--dg)">'+bn(c.rejected)+'</b></div>'+(R()==="data_entry"?'<div class="stat">আমার প্রত্যাখ্যাত (সংশোধন দরকার)<b style="color:var(--dg)">'+bn(mine)+'</b></div>':'')+'</div>'+(canVer()&&c.pending?'<div class="bar" style="margin-top:14px"><button class="btn" id="gp">অপেক্ষমাণ রেকর্ড যাচাই করুন</button></div>':'')+'<div class="card" style="margin-top:14px"><b>ধরন অনুযায়ী রেকর্ড</b>'+TYPES.map(function(t){var n=D.records.filter(function(r){return r.type===t}).length;return '<div class="row"><span>'+esc(t)+'</span><span>'+bn(n)+'</span></div>'}).join("")+'</div>';
+  if($("gp"))$("gp").onclick=function(){F.s="pending";go("rec")};
+ }else if(cur==="rec"){
+  v.innerHTML='<h2 class="t">ভূমি রেকর্ডসমূহ</h2><p class="sub">নিবন্ধিত জমি ও সংশ্লিষ্ট তথ্যাবলীর কেন্দ্রীয় ডাটাবেজ (Firebase Firestore)</p><div class="card"><div class="bar"><input id="fq" placeholder="দাগ বা খতিয়ান খুঁজুন" value="'+esc(F.q)+'"><select id="fo">'+opts(myOff(),F.o,"সকল ভূমি অফিস")+'</select><select id="ft"><option value="">সকল ধরন</option>'+TYPES.map(function(t){return '<option'+(t===F.t?" selected":"")+'>'+esc(t)+'</option>'}).join("")+'</select><select id="fs"><option value="">সকল অবস্থা</option>'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(k===F.s?" selected":"")+'>'+ST[k]+'</option>'}).join("")+'</select></div><div class="bar">'+(canEntry()?'<button class="btn o" id="bt">টেমপ্লেট</button><button class="btn o" id="bi">ইমপোর্ট</button>':'')+'<button class="btn o" id="be">এক্সপোর্ট</button>'+(canEntry()?'<button class="btn" id="nr">নতুন রেকর্ড</button>':'')+'</div><div class="tw" id="tb"></div></div>';
+  $("fq").oninput=function(){F.q=this.value;table()};
+  $("fo").onchange=function(){F.o=this.value;table()};
+  $("ft").onchange=function(){F.t=this.value;table()};
+  $("fs").onchange=function(){F.s=this.value;table()};
+  $("be").onclick=function(){dl("land-records.csv",[HEAD.concat(["অবস্থা"])].concat(D.records.map(function(r){return [r.serial,r.sabek,r.hal,r.khotian,nameOf(D.mouzas,r.mouza),nameOf(D.offices,r.office),r.type,jlOf(r.mouza),ST[stOf(r)]||""]})))};
+  if(canEntry()){
+   $("nr").onclick=function(){recForm()};
+   $("bt").onclick=function(){dl("land-template.csv",[HEAD,["১","১২০","১২৫","৪৫৬","(মৌজার নাম)","(অফিসের নাম)","খাস","১২"]])};
+   $("bi").onclick=function(){$("file").value="";$("file").click()};
+  }
+  table();
+ }else if(cur==="offices"||cur==="mouzas"){
+  var k=cur,isO=k==="offices",L=D[k],ad=isAdm();
+  v.innerHTML='<h2 class="t">'+(isO?"ইউনিয়ন ভূমি অফিস তালিকা":"মৌজা তালিকা")+'</h2><p class="sub">'+(isO?"নিবন্ধিত সকল ইউনিয়ন ভূমি অফিসের তালিকা":"সিস্টেমে নিবন্ধিত সকল মৌজা")+'</p><div class="card">'+(isAdm()?'<div class="bar"><button class="btn" id="na">+ '+(isO?"নতুন অফিস যোগ করুন":"নতুন মৌজা যোগ করুন")+'</button></div>':'')+
+  (L.length?'<div class="tw"><table><tr><th>#</th><th>নাম</th>'+(isO?'':'<th>ইউনিয়ন ভূমি অফিস</th><th>জে. এল. নম্বর</th>')+'<th></th></tr>'+L.map(function(x,i){return '<tr><td>'+bn(i+1)+'</td><td>'+esc(x.name)+'</td>'+(isO?'':'<td>'+esc(nameOf(D.offices,x.office))+'</td><td>'+(x.jl!=null&&x.jl!==""?bn(x.jl):"—")+'</td>')+'<td style="text-align:right;white-space:nowrap">'+(isAdm()?'<button class="btn o s" data-ed="'+x.id+'">সম্পাদনা</button> ':'')+(ad?'<button class="btn o s" data-d="'+x.id+'">মুছুন</button>':'')+'</td></tr>'}).join("")+'</table></div>':'<div class="empty">কোনো তথ্য পাওয়া যায়নি</div>')+'</div>';
+  if($("na"))$("na").onclick=function(){simpleForm(k)};
+  v.querySelectorAll("[data-ed]").forEach(function(b){b.onclick=function(){simpleForm(k,b.dataset.ed)}});
+  v.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){if(confirm("মুছে ফেলতে চান?"))db.collection(k).doc(b.dataset.d).delete().catch(fail)}});
+ }else if(cur==="types"){
+  v.innerHTML='<h2 class="t">ভূমির ধরন শ্রেণিবিভাগ</h2><p class="sub">&nbsp;</p><div class="grid">'+TYPES.map(function(t,i){return '<div class="stat"><b style="font-size:19px">'+esc(t)+'</b><span style="color:var(--mu);font-size:14px">'+TDESC[i]+'</span></div>'}).join("")+'</div>';
+ }else if(cur==="users"){
+  v.innerHTML='<h2 class="t">ইউজার ব্যবস্থাপনা</h2><p class="sub">ইউজার তৈরি, ভূমিকা পরিবর্তন, সক্রিয়/নিষ্ক্রিয় ও পাসওয়ার্ড রিসেট</p><div class="card"><div class="bar"><button class="btn" id="nu2">+ নতুন ইউজার</button></div>'+(D.users.length?'<div class="tw"><table><tr><th>নাম</th><th>ইমেইল</th><th>ভূমিকা</th><th>ইউনিয়ন অ্যাক্সেস</th><th>অবস্থা</th><th></th></tr>'+D.users.map(function(u){var me=u.id===ME.uid,lk=me||u.owner===true||u.role==="admin";return '<tr><td>'+esc(u.name)+(me?' <span class="tag">আপনি</span>':'')+(u.owner===true?' <span class="tag v">মূল অ্যাডমিন</span>':'')+'</td><td>'+esc(u.email)+'</td><td><select data-r="'+u.id+'"'+(lk?" disabled":"")+'>'+Object.keys(ROLES).map(function(r){return '<option value="'+r+'"'+(r===u.role?" selected":"")+'>'+ROLES[r]+'</option>'}).join("")+'</select></td><td>'+accessCell(u)+'</td><td><button class="btn o s" data-a="'+u.id+'"'+(lk?" disabled":"")+'>'+(u.active?"সক্রিয়":"নিষ্ক্রিয়")+'</button></td><td>'+(u.owner===true&&!me?'':'<button class="btn o s" data-p="'+esc(u.email)+'">পাসওয়ার্ড রিসেট</button>')+(u.role!=="admin"?' <button class="btn o s" data-del="'+u.id+'" style="color:var(--dg)">মুছুন</button>':'')+'</td></tr>'}).join("")+'</table></div>':'<div class="empty">কোনো ইউজার নেই</div>')+'</div>';
+  $("nu2").onclick=userForm;
+  v.querySelectorAll("[data-r]").forEach(function(s){s.onchange=function(){var u=D.users.find(function(x){return x.id===s.dataset.r});if(s.value==="admin"&&!confirm("অ্যাডমিন বানালে তাকে পরে নিষ্ক্রিয়, মুছা বা ভূমিকা বদলানো যাবে না (শুধু Firebase কনসোল থেকে সম্ভব)। নিশ্চিত?")){s.value=u?u.role:"viewer";return}db.collection("users").doc(s.dataset.r).update({role:s.value}).catch(fail)}});
+  v.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){var u=D.users.find(function(x){return x.id===b.dataset.a});if(u&&confirm(u.active?"এই ইউজারকে নিষ্ক্রিয় করবেন?":"এই ইউজারকে সক্রিয় করবেন?"))db.collection("users").doc(u.id).update({active:!u.active}).catch(fail)}});
+  v.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){var u=D.users.find(function(x){return x.id===b.dataset.del});if(u&&u.role!=="admin"&&confirm("মুছে ফেলবেন: "+u.name+" ("+u.email+")? তার লগইন-অ্যাক্সেস বন্ধ হবে, তবে তার দেওয়া রেকর্ড থেকে যাবে।"))db.collection("users").doc(u.id).delete().catch(fail)}});
+  v.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){assignForm(b.dataset.o)}});
+  v.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){auth.sendPasswordResetEmail(b.dataset.p).then(function(){msg("পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে।")}).catch(fail)}});
+ }else{
+  var M=[["রেকর্ড দেখা ও এক্সপোর্ট","সব","শুধু নিজের ইউনিয়ন","সব","সব"],["নতুন রেকর্ড ও ইমপোর্ট","সব ইউনিয়নে","শুধু নিজের ইউনিয়নে","—","—"],["রেকর্ড সম্পাদনা","সব","নিজের, যাচাইয়ের আগে","—","—"],["যাচাই / প্রত্যাখ্যান","✓","—","✓","—"],["রেকর্ড মুছে ফেলা","✓","—","—","—"],["ইউনিয়ন ভূমি অফিস যোগ ও মুছা","✓","—","—","—"],["মৌজা যোগ, সম্পাদনা ও মুছা (জে. এল. সহ)","✓","—","—","—"],["ইউজার ব্যবস্থাপনা ও ইউনিয়ন বরাদ্দ","✓","—","—","—"],["ইউজার নিষ্ক্রিয় ও মোছা (অ্যাডমিন বাদে)","✓","—","—","—"]];
+  v.innerHTML='<h2 class="t">এক্সেস কন্ট্রোল ও রোলস</h2><p class="sub">আপনার ভূমিকা: <span class="tag">'+ROLES[ME.role]+'</span> · '+esc(ME.email)+'</p><div class="card tw"><table><tr><th>কাজ</th>'+Object.keys(ROLES).map(function(r){return '<th>'+ROLES[r]+'</th>'}).join("")+'</tr>'+M.map(function(m){return '<tr>'+m.map(function(c){return '<td>'+c+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>';
+ }
+}
+function table(){
+ var q=F.q.trim(),L=D.records.filter(function(r){return (!F.o||r.office===F.o)&&(!F.t||r.type===F.t)&&(!F.s||stOf(r)===F.s)&&(!q||[r.sabek,r.hal,r.khotian,r.serial].join(" ").indexOf(q)>-1)});
+ $("tb").innerHTML=L.length?'<table style="min-width:780px"><tr><th>ক্রমিক</th><th>সাবেক দাগ</th><th>হাল দাগ</th><th>হাল খতিয়ান</th><th>মৌজা</th><th>ইউনিয়ন ভূমি অফিস</th><th>জমির ধরন</th><th>অবস্থা</th><th>অ্যাকশন</th></tr>'+L.map(function(r){return '<tr class="r" data-id="'+r.id+'"><td>'+esc(r.serial)+'</td><td>'+esc(r.sabek)+'</td><td>'+esc(r.hal)+'</td><td>'+esc(r.khotian)+'</td><td>'+esc(nameOf(D.mouzas,r.mouza))+'</td><td>'+esc(nameOf(D.offices,r.office))+'</td><td><span class="tag">'+esc(r.type)+'</span></td><td>'+stTag(r)+'</td><td style="white-space:nowrap">'+(canVer()?'<button class="btn s" data-v="'+r.id+'">যাচাই</button> ':'')+(canEdit(r)?'<button class="btn o s" data-e="'+r.id+'">সম্পাদনা</button> ':'')+(isAdm()?'<button class="btn o s" data-x="'+r.id+'" style="color:var(--dg)">মুছুন</button>':'')+'</td></tr>'}).join("")+'</table>':'<div class="empty"><b>কোনো তথ্য পাওয়া যায়নি</b><br>অনুগ্রহ করে ফিল্টার পরিবর্তন বা পুনরায় চেষ্টা করুন।</div>';
+ $("tb").querySelectorAll("tr.r").forEach(function(tr){tr.onclick=function(e){if(e.target.closest("button"))return;detail(tr.dataset.id)}});
+ $("tb").querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){verifyForm(b.dataset.v)}});
+ $("tb").querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){recForm(b.dataset.e)}});
+ $("tb").querySelectorAll("[data-x]").forEach(function(b){b.onclick=function(){confirmDel(b.dataset.x)}});
+}
+function detail(id){
+ var r=D.records.find(function(x){return x.id===id});if(!r)return;
+ var rows=[["ক্রমিক নং",r.serial],["সাবেক দাগ",r.sabek],["হাল দাগ",r.hal],["হাল খতিয়ান",r.khotian],["মৌজা",nameOf(D.mouzas,r.mouza)],["জে. এল. নম্বর",jlOf(r.mouza)===""?"—":bn(jlOf(r.mouza))],["ইউনিয়ন ভূমি অফিস",nameOf(D.offices,r.office)],["জমির ধরন",r.type],["অবস্থা",ST[stOf(r)]||stOf(r)],["এন্ট্রিকারী",r.createdByName||"—"]];
+ if(r.verifiedBy)rows.push(["যাচাইকারী",r.verifiedBy]);
+ if(r.note)rows.push(["মন্তব্য",r.note]);
+ openM('<h3>জমির বিবরণী বিস্তারিত</h3>'+rows.map(function(a){return '<div class="row"><span>'+a[0]+'</span><span>'+esc(a[1])+'</span></div>'}).join("")+'<div class="acts"><button class="btn o" onclick="closeM()">বন্ধ করুন</button>'+(canVer()?'<button class="btn" id="dv">যাচাই করুন</button>':'')+'</div>');
+ if(canVer())$("dv").onclick=function(){verifyForm(id)};
+}
+function verifyForm(id){
+ var r=D.records.find(function(x){return x.id===id});if(!r)return;
+ openM('<h3>রেকর্ড যাচাই</h3><div class="row"><span>হাল দাগ / খতিয়ান</span><span>'+esc(r.hal)+' / '+esc(r.khotian)+'</span></div><div class="row"><span>বর্তমান অবস্থা</span><span>'+(ST[stOf(r)]||"")+'</span></div><label>মন্তব্য (প্রত্যাখ্যানে আবশ্যক)</label><input id="vn" value="'+esc(r.note||"")+'"><div class="err" id="verr"></div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn d" id="vx">প্রত্যাখ্যান</button><button class="btn" id="vy">যাচাইকৃত</button></div>');
+ function setS(st){
+  var n=$("vn").value.trim();
+  if(st==="rejected"&&!n){$("verr").textContent="প্রত্যাখ্যানের কারণ লিখুন।";return}
+  db.collection("records").doc(id).update({status:st,note:n,verifiedBy:ME.name,verifiedAt:Date.now()}).then(closeM).catch(function(e){closeM();fail(e)});
+ }
+ $("vx").onclick=function(){setS("rejected")};$("vy").onclick=function(){setS("verified")};
+}
+function mzOpts(o,sel){return opts(D.mouzas.filter(function(m){return o&&m.office===o}).map(function(m){return {id:m.id,name:m.name+(m.jl!=null&&m.jl!==""?" (জে. এল. "+bn(m.jl)+")":"")}}),sel,o?"নির্বাচন করুন":"আগে অফিস নির্বাচন করুন")}
+function recForm(id){
+ var r=id?D.records.find(function(x){return x.id===id}):{serial:bn(D.records.length+1),sabek:"",hal:"",khotian:"",mouza:"",office:"",type:TYPES[2]};
+ openM('<h3>'+(id?"ভূমি রেকর্ড সম্পাদনা":"ভূমি রেকর্ড সংযোজন")+'</h3>'+(id&&stOf(r)==="rejected"&&r.note?'<p class="err">প্রত্যাখ্যানের কারণ: '+esc(r.note)+'</p>':'')+'<label>ক্রমিক নং</label><input id="f1" value="'+esc(r.serial)+'"><label>সাবেক দাগ</label><input id="f2" value="'+esc(r.sabek)+'"><label>হাল দাগ</label><input id="f3" value="'+esc(r.hal)+'"><label>হাল খতিয়ান</label><input id="f4" value="'+esc(r.khotian)+'"><label>ইউনিয়ন ভূমি অফিস</label><select id="f6">'+opts(myOff(),r.office,"নির্বাচন করুন")+'</select><label>মৌজা</label><select id="f5">'+mzOpts(r.office,r.mouza)+'</select><label>জমির ধরন</label><select id="f7">'+TYPES.map(function(t){return '<option'+(t===r.type?" selected":"")+'>'+esc(t)+'</option>'}).join("")+'</select><div class="err" id="ferr"></div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn" id="fs2">সংরক্ষণ করুন</button></div>');
+ $("f6").onchange=function(){$("f5").innerHTML=mzOpts(this.value,"")};
+ $("fs2").onclick=function(){
+  var f={serial:$("f1").value.trim(),sabek:$("f2").value.trim(),hal:$("f3").value.trim(),khotian:$("f4").value.trim(),mouza:$("f5").value,office:$("f6").value,type:$("f7").value};
+  if(!f.hal||!f.khotian){$("ferr").textContent="হাল দাগ ও হাল খতিয়ান আবশ্যক।";return}
+  if(!f.office){$("ferr").textContent="ইউনিয়ন ভূমি অফিস নির্বাচন করুন।";return}
+  $("fs2").disabled=true;var p;
+  if(id){if(R()==="data_entry")f.status="pending";p=db.collection("records").doc(id).update(f)}
+  else{f.status="pending";f.createdBy=ME.uid;f.createdByName=ME.name;f.ts=Date.now();p=db.collection("records").doc(uid()).set(f)}
+  p.then(closeM).catch(function(e){closeM();fail(e)});
+ };
+}
+function confirmDel(id){
+ openM('<h3>মুছে ফেলার নিশ্চিতকরণ</h3><p>আপনি কি সত্যিই এই ভূমি রেকর্ডটি মুছে ফেলতে চান?</p><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn d" id="dy">মুছে ফেলুন</button></div>');
+ $("dy").onclick=function(){db.collection("records").doc(id).delete().then(closeM).catch(function(e){closeM();fail(e)})};
+}
+function simpleForm(k,id){
+ var isO=k==="offices",x=id?D[k].find(function(i){return i.id===id}):{name:"",office:""};
+ if(!x)return;
+ if(!isO&&!myOff().length){msg("আগে ইউনিয়ন ভূমি অফিস যোগ করুন, তারপর মৌজা যোগ করুন।");return}
+ openM('<h3>'+(id?"সম্পাদনা":"+ "+(isO?"নতুন ভূমি অফিস সংযোজন":"নতুন মৌজা সংযোজন"))+'</h3>'+(isO?'':'<label>ইউনিয়ন ভূমি অফিস</label><select id="so">'+opts(myOff(),x.office,"নির্বাচন করুন")+'</select>')+'<label>'+(isO?"অফিসের নাম":"মৌজার নাম")+'</label><input id="sn" value="'+esc(x.name)+'">'+(isO?'':'<label>জে. এল. নম্বর</label><input id="sj" inputmode="numeric" placeholder="শুধু সংখ্যা" value="'+(x.jl!=null&&x.jl!==""?bn(x.jl):'')+'">')+'<div class="err" id="serr"></div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn" id="ss">সংরক্ষণ করুন</button></div>');
+ $("ss").onclick=function(){
+  var n=$("sn").value.trim(),o=isO?"":$("so").value,jt=isO?"":en($("sj").value).trim();
+  if(!isO&&!o){$("serr").textContent="ইউনিয়ন ভূমি অফিস নির্বাচন করুন।";return}
+  if(!n){$("serr").textContent="নাম লিখুন।";return}
+  if(!isO){
+   if(!/^\d+$/.test(jt)){$("serr").textContent="জে. এল. নম্বর শুধু সংখ্যায় দিন।";return}
+   var jn=parseInt(jt,10);
+   if(D.mouzas.some(function(m){return m.id!==id&&m.jl===jn})){$("serr").textContent="এই জে. এল. নম্বর অন্য মৌজায় আছে।";return}
+  }
+  $("ss").disabled=true;
+  var f={name:n};if(!isO){f.office=o;f.jl=parseInt(jt,10)}
+  var p=id?db.collection(k).doc(id).update(f):db.collection(k).doc(uid()).set(Object.assign(f,{ts:Date.now()}));
+  p.then(closeM).catch(function(e){closeM();fail(e)});
+ };
+}
+function officeChecks(sel){return D.offices.map(function(o){return '<label class="ck"><input type="checkbox" value="'+o.id+'"'+(sel.indexOf(o.id)>-1?" checked":"")+'> '+esc(o.name)+'</label>'}).join("")}
+function checkedOffices(){return Array.prototype.map.call(document.querySelectorAll("#mbox .ck input:checked"),function(x){return x.value})}
+function accessCell(u){
+ if(u.role!=="data_entry")return "সব ইউনিয়ন";
+ var n=(u.offices||[]).filter(function(id){return D.offices.some(function(o){return o.id===id})}).map(function(id){return nameOf(D.offices,id)});
+ return (n.length?esc(n.join(", ")):'<span style="color:var(--dg)">বরাদ্দ নেই</span>')+' <button class="btn o s" data-o="'+u.id+'">বরাদ্দ</button>';
+}
+function assignForm(id){
+ var u=D.users.find(function(x){return x.id===id});if(!u)return;
+ if(!D.offices.length){msg("আগে ইউনিয়ন ভূমি অফিস যোগ করুন।");return}
+ openM('<h3>ইউনিয়ন বরাদ্দ</h3><p class="sub" style="margin:0 0 8px">'+esc(u.name)+'</p><button class="btn o s" id="aa" type="button">সব নির্বাচন / বাতিল</button><div>'+officeChecks(u.offices||[])+'</div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn" id="as">সংরক্ষণ করুন</button></div>');
+ $("aa").onclick=function(){var bx=document.querySelectorAll("#mbox .ck input"),all=Array.prototype.every.call(bx,function(x){return x.checked});Array.prototype.forEach.call(bx,function(x){x.checked=!all})};
+ $("as").onclick=function(){$("as").disabled=true;db.collection("users").doc(id).update({offices:checkedOffices()}).then(closeM).catch(function(e){closeM();fail(e)})};
+}
+function userForm(){
+ openM('<h3>+ নতুন ইউজার</h3><label>নাম</label><input id="un"><label>ইমেইল</label><input id="ue" type="email"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="up"><label>ভূমিকা</label><select id="ur">'+Object.keys(ROLES).map(function(r){return '<option value="'+r+'"'+(r==="data_entry"?" selected":"")+'>'+ROLES[r]+'</option>'}).join("")+'</select><div id="uo"><label>বরাদ্দ ইউনিয়ন (ডাটা এন্ট্রির জন্য)</label>'+(D.offices.length?officeChecks([]):'<p class="sub">আগে ইউনিয়ন ভূমি অফিস যোগ করুন।</p>')+'</div><div class="err" id="uerr"></div><div class="acts"><button class="btn o" onclick="closeM()">বাতিল</button><button class="btn" id="us">তৈরি করুন</button></div>');
+ $("ur").onchange=function(){$("uo").style.display=this.value==="data_entry"?"block":"none"};
+ $("us").onclick=function(){
+  var n=$("un").value.trim(),e=$("ue").value.trim(),p=$("up").value,r=$("ur").value;
+  if(!n||!/^\S+@\S+\.\S+$/.test(e)||p.length<6){$("uerr").textContent="নাম, সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।";return}
+  if(r==="admin"&&!confirm("অ্যাডমিন বানালে তাকে পরে নিষ্ক্রিয়, মুছা বা ভূমিকা বদলানো যাবে না (শুধু Firebase কনসোল থেকে সম্ভব)। নিশ্চিত?"))return;
+  $("us").disabled=true;
+  if(!sec)sec=firebase.initializeApp(firebaseConfig,"sec");
+  var sa=sec.auth(),nid;
+  sa.createUserWithEmailAndPassword(e,p).then(function(c){nid=c.user.uid;return sa.signOut()}).then(function(){return db.collection("users").doc(nid).set({name:n,email:e,role:r,active:true,offices:r==="data_entry"?checkedOffices():[],ts:Date.now()})}).then(function(){closeM();msg("ইউজার তৈরি হয়েছে। ইমেইল ও পাসওয়ার্ড তাকে জানিয়ে দিন।")}).catch(function(er){
+   $("us").disabled=false;
+   $("uerr").textContent=er.code==="auth/email-already-in-use"?"এই ইমেইলে আগেই অ্যাকাউন্ট আছে।":er.code==="auth/weak-password"?"পাসওয়ার্ড দুর্বল, আরও শক্ত দিন।":"ইউজার তৈরি করা যায়নি।";
+  });
+ };
+}
+/* ---- CSV ---- */
+var HEAD=["ক্রমিক","সাবেক দাগ","হাল দাগ","হাল খতিয়ান","মৌজা","ইউনিয়ন ভূমি অফিস","জমির ধরন","জে. এল. নম্বর"];
+function dl(name,rows){
+ var t="\uFEFF"+rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function parseCSV(t){
+ var rows=[],r=[],c="",q=false;t=t.replace(/^\uFEFF/,"");
+ for(var i=0;i<t.length;i++){var ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;
+  else if(ch===","){r.push(c);c=""}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";rows.push(r);r=[]}
+  else c+=ch}
+ if(c!==""||r.length){r.push(c);rows.push(r)}
+ return rows.filter(function(x){return x.join("").trim()});
+}
+$("file").onchange=function(){
+ var f=this.files[0];if(!f||!canEntry())return;
+ var fr=new FileReader();
+ fr.onload=function(){
+  var rows=parseCSV(fr.result).slice(1);
+  if(!rows.length){msg("ফাইলে কোনো রেকর্ড পাওয়া যায়নি।");return}
+  var ops=[],bad=[],mm={},oo={},t0=Date.now();
+  D.mouzas.forEach(function(x){mm[(x.office||"")+"|"+x.name]=x.id});D.offices.forEach(function(x){if(mine(x.id))oo[x.name]=x.id});
+  function ens(map,col,name,off,jl){name=(name||"").trim();if(!name||name.charAt(0)==="(")return "";var key=col==="mouzas"?(off||"")+"|"+name:name;if(!isAdm()&&!map[key]){bad.push(name);return ""}if(!map[key]){map[key]=uid();var d={name:name,ts:t0};if(col==="mouzas"){d.office=off||"";if(jl!=null)d.jl=jl}ops.push([col,map[key],d])}return map[key]}
+  rows.forEach(function(r,i){
+   var ofc=ens(oo,"offices",r[5]),ty=(r[6]||"").trim();if(!ofc&&!isAdm())bad.push((r[5]||"").trim()||"(ফাঁকা)");if(TYPES.indexOf(ty)<0)ty="খাস";
+   ops.push(["records",uid(),{serial:(r[0]||"").trim(),sabek:(r[1]||"").trim(),hal:(r[2]||"").trim(),khotian:(r[3]||"").trim(),mouza:ens(mm,"mouzas",r[4],ofc,jlv(r[7])),office:ofc,type:ty,status:"pending",createdBy:ME.uid,createdByName:ME.name,ts:t0+i}]);
+  });
+  if(bad.length){var ub=bad.filter(function(x,i){return bad.indexOf(x)===i});msg("এই নামগুলো সিস্টেমে নেই বা আপনার বরাদ্দের বাইরে: "+ub.join(", ")+"। মৌজা যোগ শুধু অ্যাডমিন করতে পারেন। কোনো রেকর্ড ইমপোর্ট হয়নি।");return}
+  var p=Promise.resolve();
+  for(var s=0;s<ops.length;s+=400){(function(ch){p=p.then(function(){var b=db.batch();ch.forEach(function(o){b.set(db.collection(o[0]).doc(o[1]),o[2])});return b.commit()})})(ops.slice(s,s+400))}
+  p.then(function(){msg(bn(rows.length)+"টি রেকর্ড ইমপোর্ট হয়েছে (অপেক্ষমাণ অবস্থায়)।")}).catch(fail);
+ };
+ fr.readAsText(f,"utf-8");
+};
+</script>
+</body>
+</html>
